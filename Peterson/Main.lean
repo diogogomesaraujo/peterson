@@ -4,71 +4,73 @@ module public import Veil
 
 veil module Peterson
 
-type node
+type thread
 
-relation flag : node -> Bool
+relation flag : thread -> Bool
 
-relation crit : node -> Bool
+relation crit : thread -> Bool
 
-individual turn : node
+individual turn : thread
 
 #gen_state
 
 after_init {
-  flag N := false
+  flag T := false
 
-  crit N := false
+  crit T := false
 
-  let n :| true
-  turn := n
+  let t :| true
+  turn := t
 }
 
 /- _Actions_ -/
 
-ghost relation different_nodes (n m : node) :=
-  n != m
+ghost relation different_threads (t1 t2 : thread) :=
+  t1 != t2
 
-action enter_and_give_turn (n m : node) {
-  require different_nodes n m
-  require not $ flag n
+action enter_and_give_turn (t1 t2 : thread) {
+  require different_threads t1 t2
+  require not $ flag t1
 
-  flag n := true
-  turn := m
+  flag t1 := true
+  turn := t2
 }
 
-ghost relation cant_enter (n : node) :=
-  flag n && turn == n
+ghost relation cant_enter (t : thread) :=
+  flag t && turn == t
 
-action wait_and_enter (n m : node) {
-  require different_nodes n m
-  require flag n
-  require not $ cant_enter m
+action wait_and_enter (t1 t2 : thread) {
+  require different_threads t1 t2
+  require flag t1
+  require not $ cant_enter t2
 
-  crit n := true
+  crit t1 := true
 }
 
-action leave_critical_section (n : node) {
-  require crit n
+action leave_critical_section (t : thread) {
+  require crit t
 
-  crit n := false
-  flag n := false
+  crit t := false
+  flag t := false
 }
 
 /- _Invariants_ -/
 
 safety [single_critical_section] crit N && crit M -> N = M
 
-/- _Generating the Specification_ -/
+/- _Generating the specification_ -/
 
 #gen_spec
 
 /- _Model Checking with TLA+_ -/
 
-#model_check { node := Fin 2 } {}
+#model_check { thread := Fin 2 } {}
 
 /- _Verifying with SMT_ -/
 
 -- #check_invariants
+
+/- _Verifying traces_ -/
 
 -- sat trace [initial_state] { }
 
