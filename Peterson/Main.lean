@@ -23,9 +23,8 @@ after_init {
   turn := n
 }
 
-/-!
-_Actions_
--/
+/- _Actions_ -/
+
 ghost relation different_nodes (n m : node) :=
   n != m
 
@@ -55,11 +54,19 @@ action leave_critical_section (n : node) {
   flag n := false
 }
 
+/- _Invariants_ -/
+
 safety [single_critical_section] crit N && crit M -> N = M
+
+/- _Generating the Specification_ -/
 
 #gen_spec
 
+/- _Model Checking with TLA+_ -/
+
 #model_check { node := Fin 2 } {}
+
+/- _Verifying with SMT_ -/
 
 -- #check_invariants
 
