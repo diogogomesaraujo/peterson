@@ -121,6 +121,6 @@
    "inputRev": "v4.35.0",
    "inherited": true,
    "configFile": "lakefile.lean"}],
- "name": "«veil-usage-example»",
+ "name": "peterson",
  "lakeDir": ".lake",
  "fixedToolchain": false}
