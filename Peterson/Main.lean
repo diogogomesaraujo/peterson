@@ -1,4 +1,6 @@
-module public import Veil
+module
+
+public import Veil
 
 /-!
 # Peterson's mutual exclusion algorithm
@@ -126,11 +128,12 @@ safety [single_critical_section] crit N && crit M -> N = M
 
 /- _Generating the specification_ -/
 
+set_option veil.smt.trust false
 #gen_spec
 
 /- _Model Checking with TLA+_ -/
 
-#model_check { thread := Fin 2 } {}
+#model_check { thread := Fin 2 } { }
 
 /- _Verifying with SMT_ -/
 
