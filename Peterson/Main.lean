@@ -118,11 +118,11 @@ action leave_critical_section (t : thread) {
   flag t := false
 }
 
-/- _Invariants_ -/
+/- _Properties_ -/
 
 /-!
-Mutual exclusion: at most one thread is in the critical
-section.
+Only one thread can be in the critical section at any
+time (mutual exclusion).
 -/
 safety [single_critical_section] crit N && crit M -> N = M
 
